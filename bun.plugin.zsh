@@ -36,7 +36,7 @@ bun_plugin_init() {
     fi
 
     @zplugins_envvar_save bun BUN_INSTALL_CACHE_DIR
-    local_cache_dir="${local_cache_dir}:${BUN_INSTALL_CACHE_DIR}"
+    BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR:-"${local_cache_dir}"}
 
     return ${EC_SUCCESS}
 }
