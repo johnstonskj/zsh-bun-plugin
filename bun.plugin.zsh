@@ -29,13 +29,9 @@ typeset -g BUN_INSTALL_CACHE_DIR
 bun_plugin_init() {
     builtin emulate -L zsh
 
-    local_cache_dir="${XDG_CACHE_HOME}/bun"
+    local local_cache_dir="$(xdg_cache_for bun create)"
 
-    if [[ ! -d "${local_cache_dir}" ]]; then
-        mkdir -p "${local_cache_dir}" >/dev/null 2>&1
-    fi
-
-    @zplugins_envvar_save bun BUN_INSTALL_CACHE_DIR
+    zplugins_envvar_save bun BUN_INSTALL_CACHE_DIR
     BUN_INSTALL_CACHE_DIR=${BUN_INSTALL_CACHE_DIR:-"${local_cache_dir}"}
 
     return ${EC_SUCCESS}
@@ -52,7 +48,7 @@ bun_plugin_unload() {
     builtin emulate -L zsh
 
     # Reset any public environment variables.
-    @zplugins_envvar_restore bun BUN_INSTALL_CACHE_DIR
+    zplugins_envvar_restore bun BUN_INSTALL_CACHE_DIR
 
     return ${EC_SUCCESS}
 }
